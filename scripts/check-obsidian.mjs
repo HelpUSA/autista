@@ -7,7 +7,7 @@ const known=new Set(all.map(path=>relative(root,path).replaceAll('\\','/')));
 const errors=[];
 const authored=all.filter(path=>relative(root,path).includes('/')||path.endsWith('00-Inicio.md'));
 for(const path of authored){
- const content=readFileSync(path,'utf8');
+ const content=readFileSync(path,'utf8').replaceAll('\r\n','\n');
  const label=relative(root,path).replaceAll('\\','/');
  if(!content.startsWith('---\n')||!content.includes('project: SINEA'))errors.push(label+' lacks YAML SINEA frontmatter');
  for(const [,raw] of content.matchAll(/\[\[([^\]]+)\]\]/g)){
